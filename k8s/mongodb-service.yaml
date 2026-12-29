@@ -3,9 +3,7 @@ kind: Service
 metadata:
   name: mongodb-service
 spec:
-  # clusterIP: None creates a headless Service:
-  # - Accessible ONLY inside the cluster (no NodePort or LoadBalancer)
-  # - Gives StatefulSet pods stable DNS names (e.g., mongodb-0.mongodb-service...)
+  # headless: internal only, gives pods stable DNS names
   clusterIP: None
   selector:
     app: mongodb

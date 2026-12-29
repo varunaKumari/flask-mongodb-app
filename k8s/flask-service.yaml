@@ -3,8 +3,7 @@ kind: Service
 metadata:
   name: flask-service
 spec:
-  # NodePort exposes Flask inside the cluster AND makes it reachable
-  # from your local machine (e.g., via `minikube service flask-service --url`).
+  # NodePort so we can open it from our machine
   type: NodePort
   selector:
     app: flask-app

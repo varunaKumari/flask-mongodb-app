@@ -7,12 +7,10 @@ from pymongo.errors import PyMongoError
 
 app = Flask(__name__)
 
-# Read the MongoDB connection string from the environment.
-# Falls back to a local MongoDB instance if MONGODB_URI is not set.
+# use local MongoDB if the env var isn't set
 mongodb_uri = os.environ.get("MONGODB_URI", "mongodb://localhost:27017/")
 
-# MongoClient connects lazily (on the first query), so the app can start
-# even if MongoDB is still booting. A 5-second timeout avoids long hangs on errors.
+# connects on first query; fail after 5s instead of hanging
 client = MongoClient(mongodb_uri, serverSelectionTimeoutMS=5000)
 
 db = client["flask_db"]
@@ -37,7 +35,7 @@ def data():
             return jsonify({"error": "Database error", "details": str(exc)}), 500
 
     try:
-        # Exclude MongoDB's internal _id field because ObjectId is not JSON-serializable.
+        # skip _id, ObjectId isn't JSON serializable
         records = list(collection.find({}, {"_id": 0}))
         return jsonify(records), 200
     except PyMongoError as exc:
