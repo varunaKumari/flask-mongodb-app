@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-service
+spec:
+  # NodePort exposes Flask inside the cluster AND makes it reachable
+  # from your local machine (e.g., via `minikube service flask-service --url`).
+  type: NodePort
+  selector:
+    app: flask-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 5000
+      nodePort: 30080
